@@ -11,21 +11,54 @@ let service2 = prompt("Какой дополнительный тип услуг
 let servicePrice2 = Number(prompt("Сколько это будет стоить?"));
 let fullPrice = screenPrice + servicePrice1 + servicePrice2;
 let servicePercentPrice = Math.ceil(fullPrice - rollback);
-console.log(servicePercentPrice);
 
-if (fullPrice > 30000) {
-    console.log("Даем скидку в 10%")
-} else if (fullPrice <= 30000 && fullPrice > 15000) {
-    console.log("Даем скидку в 5%")
-} else if (fullPrice <= 15000 && fullPrice >= 0) {
-    console.log("Скидка не предусмотрена")
-}else if (fullPrice < 0) {
-    console.log("Что то пошло не так")
+
+const showTypeOf = function (variable) {
+    console.log(variable, typeof variable)
 }
 
-/*console.log(typeof(title),typeof(fullPrice),typeof(adaptive));
-console.log(screens.length)
+const allServicePrices = function getAllServicePrices() {
+    return servicePrice1 + servicePrice2
+}
+
+function getFullPrice() {
+    fullPrice = screenPrice + allServicePrices()
+    return fullPrice
+}
+
+function getTitle(word) {
+    word = word.trim().toLowerCase()
+    return word[0].toUpperCase() + word.slice(1)
+
+}
+
+servicePercentPrice = function getServicePercentPrices() {
+    return Math.ceil(fullPrice - (fullPrice * (rollback / 100)))
+}
+
+const getRollbackMessage = function (price) {
+    if (price > 30000) {
+        return "Даем скидку в 10%"
+    } else if (price <= 30000 && price > 15000) {
+        return "Даем скидку в 5%"
+    } else if (price <= 15000 && price >= 0) {
+        return "Скидка не предусмотрена"
+    } else if (price < 0) {
+        return "Что то пошло не так"
+    }
+
+}
+
+
+
+showTypeOf(title);
+showTypeOf(screenPrice);
+showTypeOf(adaptive);
+
+
+console.log(getRollbackMessage(fullPrice));
+console.log(getTitle(title))
+console.log(servicePercentPrice());
 console.log("Стоимость верстки экранов " + screenPrice + " рублей", "Стоимость разработки сайта " + fullPrice + " рублей")
-console.log(screens.toLowerCase().split(", "))
-console.log((fullPrice * (rollback/100)))
-*/
+
+

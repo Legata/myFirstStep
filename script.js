@@ -11,6 +11,20 @@ const appData = {
     servicePercentPrice: 0,
     service1: '',
     service2: '',
+    start: function () {
+        appData.asking();
+        appData.allServicePrices = appData.getAllServicePrices();
+        appData.fullPrice = appData.getFullPrice();
+        appData.servicePercentPrice = appData.getServicePercentPrices();
+        appData.title = appData.getTitle();
+
+        appData.logger()
+    },
+    
+    isNumber: function (num) {
+        return !isNaN(parseFloat(num)) && isFinite(num)
+    },
+
     asking: function () {
         appData.title = prompt("Как называется ваш проект?", "Калькулятор верстки");
         appData.screens = prompt("Какие типы экранов нужно разработать?", "Простые,  Сложные");
@@ -21,9 +35,7 @@ const appData = {
         } while (!appData.isNumber(appData.screenPrice))
         appData.adaptive = confirm("Нужен ли адаптив на сайте?");
     },
-    isNumber: function (num) {
-        return !isNaN(parseFloat(num)) && isFinite(num)
-    },
+
     getAllServicePrices: function () {
         let sum = 0;
 
@@ -66,18 +78,11 @@ const appData = {
 
     },
     logger: function () {
-            for (let key in appData) {
-                console.log(key + ':', appData[key]);
-            }
-        },
-    start: function () {
-        appData.asking();
-        appData.allServicePrices = appData.getAllServicePrices();
-        appData.fullPrice = appData.getFullPrice();
-        appData.servicePercentPrice = appData.getServicePercentPrices();
-        appData.title = appData.getTitle();
-        appData.logger()
-    }
+        for (let key in appData) {
+            console.log(key + ':', appData[key]);
+        }
+    },
+
 
 }
 
